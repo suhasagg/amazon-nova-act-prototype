@@ -1,0 +1,8 @@
+strands-agents>=1.0
+bedrock-agentcore>=1.0
+nova-act>=3.0
+boto3>=1.40
+pydantic-settings>=2.6
+pytest>=8.0
+ruff>=0.8
+aws-opentelemetry-distro>=0.12
