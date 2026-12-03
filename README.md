@@ -234,3 +234,82 @@ src/nova_memory_agent/
 
 **How do you make procedural memory safe?** Promote only evaluated procedures; version them; bind them to domain/app versions; run policy checks at execution; never let stored procedures bypass current authorization.
 
+## Amazon / AWS engineering — repository-specific visual gallery
+
+**Nova Act / Strands / AgentCore browser automation.** Reuse runtime.py, service.py, MemoryManager, agent.py and Nova Act tool boundary; keep native and local memory distinct.
+
+These are independent adaptation designs, not claims of internal Amazon architecture, live account access, deployment or measured outcomes. Verify service region, IAM, permissions, licensing and interface compatibility before implementation.
+
+### 01. AgentCore hosted invocation
+
+![amazon-nova-act-prototype: AgentCore hosted invocation](docs/graphics/amazon-aws/01-agentcore-hosted-invocation.svg)
+
+**Concept and step-by-step workflow:** Validate caller and session, load scoped memory, run Strands reasoning with Bedrock Nova, then verify response against tool evidence.
+
+**Diagram reading guide:** Client actor and session → Runtime identity → service.py context → Strands agent → Verified response. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Map runtime.py to configured AgentCore Runtime endpoint; keep session IDs and IAM identity explicit. Test local and hosted adapters independently.
+
+**Expected outputs, failure handling and validation:** Invalid actor/session denied; no unapproved browser action or duplicate invocation.
+
+### 02. Nova Act browser execution
+
+![amazon-nova-act-prototype: Nova Act browser execution](docs/graphics/amazon-aws/02-nova-act-browser-execution.svg)
+
+**Concept and step-by-step workflow:** Separate Python workflow orchestration from bounded UI action, verify current page and expected outcome before marking step complete.
+
+**Diagram reading guide:** Typed browser task → Fresh page observation → Nova Act act call → Observe resulting state → Verify postcondition. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse Nova Act Strands tool; configure isolated browser session and approved destinations, bind consequential actions to explicit review.
+
+**Expected outputs, failure handling and validation:** Stale page or ambiguous submit triggers observation/reconciliation, not blind retry.
+
+### 03. Memory product selection
+
+![amazon-nova-act-prototype: Memory product selection](docs/graphics/amazon-aws/03-memory-product-selection.svg)
+
+**Concept and step-by-step workflow:** Select relevant memory classes under actor/session scope, verify factual provenance and distinguish past decisions from present authority.
+
+**Diagram reading guide:** Current task → Working context → Episodic outcomes → Semantic facts → Procedural playbooks. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse MemoryManager and AgentCore Memory seam; retain local episodic/procedural storage where managed strategy does not meet contract.
+
+**Expected outputs, failure handling and validation:** Test cross-actor recall, expired record, contradictory fact and stored injection.
+
+### 04. Human supervision and recovery
+
+![amazon-nova-act-prototype: Human supervision and recovery](docs/graphics/amazon-aws/04-human-supervision-and-recovery.svg)
+
+**Concept and step-by-step workflow:** Persist exact action, target and expected effect; pause before high-impact action; after review refresh UI and recheck policy.
+
+**Diagram reading guide:** Action proposed → Review exact target → Pause session → Human decision → Resume or stop. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Extend local policy and browser tool with durable approval digest and session ownership lease; integrate supported Nova Act supervision separately.
+
+**Expected outputs, failure handling and validation:** Reject stale approval, changed target and parallel human/agent control.
+
+### 05. Workflow fleet orchestration
+
+![amazon-nova-act-prototype: Workflow fleet orchestration](docs/graphics/amazon-aws/05-workflow-fleet-orchestration.svg)
+
+**Concept and step-by-step workflow:** Compile reviewed workflow and dispatch independent jobs with bounded concurrency; track each job identity and observed result separately.
+
+**Diagram reading guide:** Versioned workflow → Approved task queue → Isolated browser sessions → Result ledger → Fleet reconciliation. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Use Nova Act workflow definitions/deployment interface as optional adapter, preserve local Python workflow and per-job idempotency.
+
+**Expected outputs, failure handling and validation:** Retry only safe steps; uncertain write goes to supervisor, never repeated automatically.
+
+### 06. AgentCore telemetry and safety eval
+
+![amazon-nova-act-prototype: AgentCore telemetry and safety eval](docs/graphics/amazon-aws/06-agentcore-telemetry-and-safety-eval.svg)
+
+**Concept and step-by-step workflow:** Correlate task, action and tool events without raw credentials; evaluate completion, unauthorized effects and recovery independently.
+
+**Diagram reading guide:** Golden workflow → Browser trajectory → Policy decisions → Postcondition checks → CloudWatch report. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse existing audit and tests; add AgentCore observability and mock Nova Act fixtures with screenshots and denied targets.
+
+**Expected outputs, failure handling and validation:** No live account access or measured fleet SLA; require zero unexpected effects in fixtures.
+
+References: [Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/) · [Nova Act](https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html) · [Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/what-is-the-selling-partner-api).
